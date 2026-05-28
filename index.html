@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENGGBROS — Engineers Who Made You Laugh</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #000000d7;
+    --offwhite: #ffffff;
+    --yellow: #fbff10;
+    --red: #e8403a;
+    --gray: #888;
+    --light-gray: #e0dbd0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--offwhite);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,197,66,0.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--yellow);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--offwhite); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--gray);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(245,197,66,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.4;
+  }
+
+  .hero-left { z-index: 2; }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--yellow);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px;
+    background: var(--yellow);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .line-accent { color: var(--yellow); }
+  .hero-title .line-strike {
+    position: relative; display: inline-block;
+  }
+  .hero-title .line-strike::after {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    width: 100%; height: 4px;
+    background: var(--red);
+    transform: translateY(-50%) rotate(-2deg);
+  }
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.65);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--red); }
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--offwhite);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(245,240,232,0.3);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-right {
+    z-index: 2;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 1.5rem;
+  }
+  .hero-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: rgba(245,197,66,0.15);
+    border: 1px solid rgba(245,197,66,0.15);
+    width: 100%; max-width: 360px;
+  }
+  .stat-cell {
+    background: var(--black);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.8rem;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--red);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+  .live-dot {
+    width: 8px; height: 8px;
+    background: var(--red); border-radius: 50%;
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: var(--yellow);
+    overflow: hidden;
+    padding: 0.7rem 0;
+    position: relative;
+  }
+  .ticker {
+    display: flex; width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--black);
+    padding: 0 2rem;
+    white-space: nowrap;
+  }
+  .ticker-sep { color: rgba(0,0,0,0.3); }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ABOUT */
+  .section { padding: 7rem 4rem; }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--yellow);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .about-desc {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+  }
+  .about-desc p + p { margin-top: 1rem; }
+  .about-desc strong { color: var(--offwhite); font-weight: 500; }
+
+  .creator-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+  .creator-card {
+    border: 1px solid rgba(245,197,66,0.2);
+    padding: 1.5rem;
+    display: flex; align-items: center; gap: 1.2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .creator-card:hover { border-color: rgba(245,197,66,0.6); }
+  .creator-card::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--yellow);
+  }
+  .creator-avatar {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: rgba(245,197,66,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.4rem;
+    color: var(--yellow);
+    flex-shrink: 0;
+    border: 1.5px solid rgba(245,197,66,0.3);
+  }
+  .creator-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    color: var(--offwhite);
+  }
+  .creator-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .creator-company {
+    font-size: 0.82rem;
+    color: var(--yellow);
+    margin-top: 4px;
+  }
+
+  /* CONTENT CATEGORIES */
+  .content-section {
+    background: rgba(245,197,66,0.03);
+    border-top: 1px solid rgba(245,197,66,0.1);
+    border-bottom: 1px solid rgba(245,197,66,0.1);
+  }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(245,197,66,0.1);
+    margin-top: 3rem;
+    max-width: 1200px; margin-left: auto; margin-right: auto;
+  }
+  .cat-card {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .cat-card:hover { background: rgba(245,197,66,0.05); }
+  .cat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 4rem;
+    color: rgba(245,197,66,0.1);
+    position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .cat-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .cat-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    color: var(--offwhite);
+    margin-bottom: 0.6rem;
+  }
+  .cat-desc {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* PLATFORMS */
+  .platforms-section { text-align: center; }
+  .platform-cards {
+    display: flex; gap: 2rem; justify-content: center;
+    margin-top: 3.5rem; flex-wrap: wrap;
+  }
+  .platform-card {
+    width: 300px;
+    border: 1px solid rgba(245,240,232,0.12);
+    padding: 2.5rem 2rem;
+    text-align: left;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    text-decoration: none; color: inherit;
+    display: block;
+  }
+  .platform-card:hover { transform: translateY(-4px); }
+  .platform-card.yt:hover { border-color: #ff0000; }
+  .platform-card.ig:hover { border-color: #e1306c; }
+  .platform-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .platform-logo .icon { font-size: 1.4rem; }
+  .platform-card.yt .platform-logo { color: #ff4444; }
+  .platform-card.ig .platform-logo { color: #e1306c; }
+  .platform-channel {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 0.03em;
+    color: var(--offwhite);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  .platform-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .platform-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .platform-cta::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+  .platform-card:hover .platform-cta::after { transform: translateX(4px); }
+  .platform-bg-text {
+    position: absolute; bottom: -10px; right: -5px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 5rem;
+    color: rgba(245,240,232,0.03);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  /* WHY US */
+  .why-section {
+    background: var(--offwhite);
+    color: var(--black);
+  }
+  .why-section .section-tag { color: var(--red); }
+  .why-section .section-title { color: var(--black); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 1px;
+    background: rgba(0,0,0,0.1);
+    margin-top: 3rem;
+    max-width: 1200px; margin-left: auto; margin-right: auto;
+  }
+  .why-cell {
+    background: var(--offwhite);
+    padding: 2rem 1.5rem;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .why-cell:hover { border-color: var(--yellow); background: #fff; }
+  .why-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.5rem;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  .why-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+  }
+  .why-desc {
+    font-size: 0.85rem;
+    color: rgba(0,0,0,0.55);
+    line-height: 1.65;
+  }
+
+  /* LIVE */
+  .live-section {
+    border-top: 1px solid rgba(245,197,66,0.1);
+  }
+  .live-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .live-inner .section-title { margin-bottom: 1rem; }
+  .live-inner p {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .live-chips {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem;
+    margin-bottom: 2.5rem;
+  }
+  .chip {
+    padding: 0.45rem 1rem;
+    border: 1px solid rgba(245,197,66,0.3);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(245,197,66,0.12);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--yellow);
+  }
+  .footer-logo span { color: var(--offwhite); }
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+    text-align: center;
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--gray);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--yellow); }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 3rem; }
+    .hero-right { align-items: flex-start; }
+    .hero-stat-grid { max-width: 100%; }
+    .section { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .categories-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .platform-cards { flex-direction: column; align-items: center; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ENGG<span>BROS</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#content">Content</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#live">Go Live</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">From MNC Cubicles to Camera</div>
+    <h1 class="hero-title">
+      <span class="line-strike">Work</span><br>
+      <span class="line-accent">Hard.</span><br>
+      Laugh<br>
+      Harder.
+    </h1>
+    <p class="hero-desc">Two software engineers from the corporate grind turned digital creators — bringing you unfiltered comedy, real corporate truths, and content that makes your Monday feel like a Friday.</p>
+    <div class="hero-ctas">
+      <a href="https://www.youtube.com/@yourchannel" class="btn-primary" target="_blank">Watch on YouTube ↗</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      Live Streams Available
+    </div>
+    <div class="hero-stat-grid">
+      <div class="stat-cell">
+        <div class="stat-num">10K+</div>
+        <div class="stat-label">Subscribers</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Videos</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">2</div>
+        <div class="stat-label">MNC Engineers</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Laughs Delivered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Corporate Comedy</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Real Business Stories</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Office Life Exposed</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Trending Reactions</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Startup Ideas Decoded</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Stress Relief Guaranteed</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Engineers Gone Wild</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Corporate Comedy</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Real Business Stories</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Office Life Exposed</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Trending Reactions</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Startup Ideas Decoded</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Stress Relief Guaranteed</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Engineers Gone Wild</span>
+    <span class="ticker-item ticker-sep">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="fade-up">
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-title">Two Engineers.<br>One Wild Idea.</h2>
+      <div class="about-desc">
+        <p>We were your typical MNC software engineers — standups, sprints, JIRA tickets, and Sunday-night dread. But somewhere between the third coffee and the fifth pointless meeting, we realized: <strong>the corporate world is genuinely hilarious.</strong></p>
+        <p>So we picked up a camera. Started going live. Posted our first YouTube video. And never looked back.</p>
+        <p>Our content is for <strong>anyone who's survived a performance review</strong>, pretended to understand a business buzzword, or secretly googled "how to quit job" at 2pm on a Tuesday.</p>
+        <p>Real stories. Real laughs. Real stress relief — from people who've lived it.</p>
+      </div>
+    </div>
+    <div class="creator-cards fade-up" style="transition-delay:0.2s">
+      <div class="creator-card">
+        <div class="creator-avatar">DK</div>
+        <div>
+          <div class="creator-name">Deepak Kumar</div>
+          <div class="creator-role">Co-Founder &amp; Host</div>
+          <div class="creator-company">Senior Engineer @ MNC · 5 Years</div>
+        </div>
+      </div>
+      <div class="creator-card">
+        <div class="creator-avatar">LS</div>
+        <div>
+          <div class="creator-name">Lingraj Sahoo</div>
+          <div class="creator-role">Co-Founder &amp; Host</div>
+          <div class="creator-company">UI Lead @ MNC · 5 Years</div>
+        </div>
+      </div>
+      <div style="padding: 1rem; border: 1px dashed rgba(245,197,66,0.2); font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--gray); line-height: 1.7;">
+        📍 Started journey in 2024 &nbsp;·&nbsp; First live stream had 3 viewers (2 were family)<br>
+        💡 We make content so you don't have to Google "how to cope with corporate life"
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section class="section content-section" id="content">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="fade-up" style="text-align:center;">
+      <div class="section-tag">What We Create</div>
+      <h2 class="section-title">Content That Hits Different</h2>
+    </div>
+    <div class="categories-grid" style="margin-top:3rem;">
+      <div class="cat-card fade-up">
+        <div class="cat-num">01</div>
+        <div class="cat-icon">🏢</div>
+        <div class="cat-title">Corporate Life Comedy</div>
+        <div class="cat-desc">Office politics, HR mails, appraisal cycles — we turn your daily corporate pain into pure punchlines.</div>
+      </div>
+      <div class="cat-card fade-up" style="transition-delay:0.1s">
+        <div class="cat-num">02</div>
+        <div class="cat-icon">⚙️</div>
+        <div class="cat-title">How Real Things Work</div>
+        <div class="cat-desc">Behind-the-scenes of business, tech, and processes — explained the way no textbook ever will.</div>
+      </div>
+      <div class="cat-card fade-up" style="transition-delay:0.2s">
+        <div class="cat-num">03</div>
+        <div class="cat-icon">💡</div>
+        <div class="cat-title">Business Ideas & Startups</div>
+        <div class="cat-desc">Dissecting viral business models, startup ideas, and entrepreneurship — with brutal honest takes.</div>
+      </div>
+      <div class="cat-card fade-up" style="transition-delay:0.1s">
+        <div class="cat-num">04</div>
+        <div class="cat-icon">😂</div>
+        <div class="cat-title">Pure Comedy Skits</div>
+        <div class="cat-desc">Relatable skits, original characters, and real-life scenarios that will have you tagging your work bestie.</div>
+      </div>
+      <div class="cat-card fade-up" style="transition-delay:0.2s">
+        <div class="cat-num">05</div>
+        <div class="cat-icon">🔥</div>
+        <div class="cat-title">Trending Video Reactions</div>
+        <div class="cat-desc">We react to what the internet can't stop talking about — adding our engineering spin to everything.</div>
+      </div>
+      <div class="cat-card fade-up" style="transition-delay:0.3s">
+        <div class="cat-num">06</div>
+        <div class="cat-icon">📡</div>
+        <div class="cat-title">Live Streams</div>
+        <div class="cat-desc">Interactive live sessions — Q&amp;A, roasts, real talk, career advice, and unscripted chaos every week.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="section platforms-section" id="platforms">
+  <div class="fade-up">
+    <div class="section-tag">Find Us Here</div>
+    <h2 class="section-title">We Live on the Internet</h2>
+  </div>
+  <div class="platform-cards">
+    <a href="https://www.youtube.com/@yourchannel" target="_blank" class="platform-card yt fade-up">
+      <div class="platform-logo"><span class="icon">▶</span> YouTube</div>
+      <div class="platform-channel">ENGGBROS</div>
+      <div class="platform-desc">Full-length videos, live streams, comedy skits, corporate expose series, and everything in between.</div>
+      <div class="platform-cta">Subscribe Now</div>
+      <div class="platform-bg-text">YT</div>
+    </a>
+    <a href="https://www.instagram.com/yourpage" target="_blank" class="platform-card ig fade-up" style="transition-delay:0.15s">
+      <div class="platform-logo"><span class="icon">◈</span> Instagram</div>
+      <div class="platform-channel">@ENGGBROS98</div>
+      <div class="platform-desc">Daily reels, behind-the-scenes, memes, and short-form comedy that hits in under 60 seconds.</div>
+      <div class="platform-cta">Follow Us</div>
+      <div class="platform-bg-text">IG</div>
+    </a>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="fade-up" style="text-align:center;">
+      <div class="section-tag">Why Watch Us</div>
+      <h2 class="section-title">We Get It Because We Lived It</h2>
+    </div>
+    <div class="why-grid" style="margin-top:3rem;">
+      <div class="why-cell fade-up">
+        <div class="why-num">01</div>
+        <div class="why-title">We're Real Engineers</div>
+        <div class="why-desc">Not actors. Not influencers. We've sat in those meetings and written those tickets — so the content is authentic.</div>
+      </div>
+      <div class="why-cell fade-up" style="transition-delay:0.1s">
+        <div class="why-num">02</div>
+        <div class="why-title">Stress Relief</div>
+        <div class="why-desc">We specifically create content to decompress corporate stress. Laugh your JIRA backlog away — one video at a time.</div>
+      </div>
+      <div class="why-cell fade-up" style="transition-delay:0.2s">
+        <div class="why-num">03</div>
+        <div class="why-title">Real Use Cases</div>
+        <div class="why-desc">Business and tech content grounded in how things actually work — not how LinkedIn wants you to think they work.</div>
+      </div>
+      <div class="why-cell fade-up" style="transition-delay:0.3s">
+        <div class="why-num">04</div>
+        <div class="why-title">Community First</div>
+        <div class="why-desc">Our live sessions are conversations, not broadcasts. Come hang, roast us, get career advice, or just vibe.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE CTA -->
+<section class="section live-section" id="live">
+  <div class="live-inner fade-up">
+    <div class="section-tag">Join the Stream</div>
+    <h2 class="section-title">Catch Us Live</h2>
+    <p>Every week we go live on YouTube — no script, no filter, just two engineers talking, laughing, and answering your weirdest career questions. You don't want to miss it.</p>
+    <div class="live-chips">
+      <span class="chip">Q&A Sessions</span>
+      <span class="chip">Live Reactions</span>
+      <span class="chip">Career Roasts</span>
+      <span class="chip">Tech Talk</span>
+      <span class="chip">Corporate Confessions</span>
+      <span class="chip">Comedy Nights</span>
+    </div>
+    <a href="https://www.youtube.com/@yourchannel" class="btn-primary" target="_blank">Set a Reminder ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ENGG<span>BROS</span></div>
+  <div class="footer-copy">
+    © 2025 ENGGBROS · Made with ☕ & corporate trauma<br>
+    Two engineers. Zero chill. Infinite content.
+  </div>
+  <div class="footer-links">
+    <a href="https://www.youtube.com/@yourchannel" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/yourpage" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
